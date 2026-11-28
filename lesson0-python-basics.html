@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحصة التمهيدية: أساسيات بايثون من الأخر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff8f0; --ink:#3a2e2a; --muted:#8a7a70;
+    --p1:#ff6b35; --p2:#00b894; --p3:#6c5ce7; --p4:#0984e3; --p5:#e84393;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:'Cairo',Tahoma,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.8}
+  .wrap{max-width:900px; margin:0 auto; padding:16px}
+  header.hero{
+    background:linear-gradient(135deg,#ff6b35,#e5502a);
+    color:#fff; border-radius:24px; padding:36px 24px; text-align:center; margin:16px 0 28px;
+    box-shadow:0 10px 30px rgba(255,107,53,.35);
+  }
+  header.hero .badge{display:inline-block; background:rgba(255,255,255,.2); border-radius:999px; padding:4px 16px; font-size:.85rem; margin-bottom:12px}
+  header.hero h1{font-size:1.7rem; font-weight:900}
+  header.hero h2{font-size:1rem; font-weight:400; opacity:.9; margin-top:6px}
+  section{margin-bottom:36px}
+  h2.sec{font-size:1.3rem; font-weight:900; margin-bottom:6px; display:flex; align-items:center; gap:10px}
+  h2.sec .num{background:var(--p1); color:#fff; width:34px; height:34px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; font-size:1rem; flex:none}
+  .sub{color:var(--muted); margin-bottom:16px; font-size:.95rem}
+  .card{background:var(--card); border-radius:18px; padding:20px; box-shadow:0 4px 14px rgba(58,46,42,.08); margin-bottom:14px}
+  pre.code{direction:ltr; text-align:left; background:#3a2e2a; color:#ffe8dc; border-radius:14px; padding:16px; font-family:'Courier New',monospace; font-size:.92rem; overflow-x:auto; margin:12px 0}
+  pre.code .kw{color:#fdcb6e} pre.code .fn{color:#74b9ff} pre.code .st{color:#55efc4} pre.code .cm{color:#8a7a70}
+  .demo{background:#e8fff7; border:2px solid var(--p2); border-radius:14px; padding:14px; margin-top:12px}
+  .demo h5{color:var(--p2); margin-bottom:10px}
+  .demo input{font-family:inherit; font-size:1rem; padding:8px 12px; border-radius:10px; border:2px solid #b2dfdb; width:110px; text-align:center; margin:4px}
+  .demo select{font-family:inherit; font-size:1rem; padding:8px; border-radius:10px; border:2px solid #b2dfdb; margin:4px}
+  .demo button{font-family:inherit; font-weight:700; background:var(--p2); color:#fff; border:none; border-radius:10px; padding:9px 18px; font-size:.95rem; cursor:pointer; margin:4px}
+  .demo button:active{transform:scale(.96)}
+  .demo .out{margin-top:10px; font-weight:700; min-height:28px; font-size:1.05rem}
+  /* type boxes */
+  .types{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px}
+  .tbox{border-radius:16px; padding:16px; color:#fff; text-align:center}
+  .tbox .tname{font-size:1.4rem; font-weight:900; direction:ltr}
+  .tbox .tdesc{font-size:.9rem; margin-top:6px}
+  .tbox .tex{direction:ltr; background:rgba(255,255,255,.2); border-radius:8px; padding:4px 8px; margin-top:8px; font-family:monospace; font-size:.85rem}
+  .t1{background:linear-gradient(135deg,#00b894,#019875)}
+  .t2{background:linear-gradient(135deg,#0984e3,#0652dd)}
+  .t3{background:linear-gradient(135deg,#e84393,#b8347a)}
+  /* variable box animation */
+  .varbox{display:flex; gap:14px; align-items:center; justify-content:center; flex-wrap:wrap; margin:14px 0}
+  .vbox{background:#fff; border:3px solid var(--p1); border-radius:14px; padding:14px 22px; text-align:center; min-width:110px}
+  .vbox .vname{color:var(--p1); font-weight:900; font-family:monospace; direction:ltr}
+  .vbox .vval{font-size:1.6rem; font-weight:900; direction:ltr}
+  /* ops table */
+  .ops{width:100%; border-collapse:collapse; direction:ltr; text-align:center}
+  .ops th,.ops td{padding:10px; border-bottom:1px solid #eee}
+  .ops th{background:var(--p1); color:#fff}
+  .ops th:first-child{border-radius:0 12px 0 0}
+  .ops th:last-child{border-radius:12px 0 0 0}
+  .ops td{font-family:monospace}
+  /* quiz */
+  .q{background:#fff; border-radius:16px; padding:16px; margin-bottom:14px; box-shadow:0 4px 14px rgba(58,46,42,.06)}
+  .q p{font-weight:700; margin-bottom:10px}
+  .q .opts{display:flex; flex-wrap:wrap; gap:8px}
+  .q .opt{font-family:inherit; font-size:.9rem; padding:8px 14px; border-radius:999px; border:2px solid #ffd9c2; background:#fff; cursor:pointer; transition:all .15s}
+  .q .opt:hover{border-color:var(--p1)}
+  .q .opt.right{background:var(--p2); border-color:var(--p2); color:#fff}
+  .q .opt.wrong{background:#d63031; border-color:#d63031; color:#fff}
+  .q .why{display:none; margin-top:10px; font-size:.85rem; color:var(--muted); background:#fff3ea; border-radius:10px; padding:8px 12px}
+  .q.answered .why{display:block}
+  .score{text-align:center; font-size:1.2rem; font-weight:900; padding:18px; border-radius:18px; background:linear-gradient(135deg,#fdcb6e,#f39c12); color:#4a3800; display:none}
+  .btn-main{font-family:inherit; font-weight:900; background:var(--p1); color:#fff; border:none; border-radius:14px; padding:12px 28px; font-size:1rem; cursor:pointer; display:block; margin:14px auto}
+  .tip{background:#fff3ea; border-right:5px solid var(--p1); border-radius:12px; padding:12px 16px; margin:12px 0; font-size:.95rem}
+  footer{text-align:center; color:var(--muted); font-size:.8rem; padding:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="badge">🐍 الحصة التمهيدية • قبل ما نبدأ المنهج</div>
+  <h1>أساسيات بايثون من الأخر</h1>
+  <h2>يعني إيه int و float ومتغير أصلا؟ كل اللي محتاج تعرفه قبل الحصة الأولى</h2>
+</header>
+
+<section>
+  <h2 class="sec"><span class="num">١</span> يعني إيه برمجة أصلا؟ 🤔</h2>
+  <div class="card">
+    البرمجة إنك بتديل الكمبيوتر <b>أوامر مرتبة</b> هو ينفذها. زي ما بتقول لصاحبك "روح اشتري عيش" لازم تفهمه بالظبط.. الكمبيوتر كمان محتاج أوامر واضحة.
+    <br><b>بايثون Python 🐍</b> هي اللغة اللي هنكتب بيها الأوامر دي.. سهلة وقريبة من الإنجليزي العادي.
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="num">٢</span> المتغير Variable = صندوق له اسم 📦</h2>
+  <div class="card">
+    تخيل إن عندك صندوق مكتوب عليه اسم، وبتحط جواه حاجة. ده بالظبط المتغير!
+    <div class="varbox">
+      <div class="vbox"><div class="vname">age</div><div class="vval">14</div></div>
+      <div class="vbox"><div class="vname">name</div><div class="vval">"Ali"</div></div>
+      <div class="vbox"><div class="vname">pi</div><div class="vval">3.14</div></div>
+    </div>
+    <pre class="code">age = <span class="kw">14</span>       <span class="cm"># صندوق اسمه age جواه الرقم 14</span>
+name = <span class="st">"Ali"</span>  <span class="cm"># صندوق اسمه name جواه كلمة Ali</span>
+pi = <span class="kw">3.14</span>      <span class="cm"># صندوق اسمه pi جواه رقم عشري</span></pre>
+    <div class="tip">💡 علامة = معناها "خزّن" مش "يساوي".. يعني age = 14 يعني خزّن 14 في الصندوق اللي اسمه age</div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="num">٣</span> أنواع البيانات: int و float و str 🎯</h2>
+  <p class="sub">دي أهم 3 أنواع هتلاقيهم في المنهج كله. احفظ الفرق بينهم كويس!</p>
+  <div class="types">
+    <div class="tbox t1">
+      <div class="tname">int</div>
+      <div class="tdesc">رقم صحيح من غير كسور<br>زي: العمر، عدد الطلاب</div>
+      <div class="tex">14 &nbsp; -3 &nbsp; 100</div>
+    </div>
+    <div class="tbox t2">
+      <div class="tname">float</div>
+      <div class="tdesc">رقم عشري فيه كسر<br>زي: المتوسط، الطول</div>
+      <div class="tex">85.5 &nbsp; 3.14 &nbsp; -0.7</div>
+    </div>
+    <div class="tbox t3">
+      <div class="tname">str</div>
+      <div class="tdesc">نص (حروف وكلام)<br>لازم يتكتب بين علامتي تنصيص " "</div>
+      <div class="tex">"Ali" &nbsp; "123" &nbsp; "Hello"</div>
+    </div>
+  </div>
+  <div class="tip">⚠️ خد بالك: <b style="direction:ltr;display:inline-block">"123"</b> دي <b>str</b> مش رقم! أي حاجة بين علامتي تنصيص تبقى نص حتى لو شكلها رقم</div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="num">٤</span> الإدخال والإخراج: input و print 🗣️</h2>
+  <div class="card">
+    <b>print()</b> = الكمبيوتر بيتكلم.. يعرضلك حاجة على الشاشة 🖥️
+    <br><b>input()</b> = الكمبيوتر بيسمع.. ياخد منك إدخال وانت بتكتب ⌨️
+    <pre class="code">name = <span class="fn">input</span>(<span class="st">"Enter your name: "</span>)  <span class="cm"># يسألك</span>
+<span class="fn">print</span>(<span class="st">"Hello"</span>, name)                  <span class="cm"># يرد عليك</span></pre>
+    <div class="tip">⚠️ مهم جدا: أي حاجة بتدخل من input() بتكون <b>str نص</b>! عشان كده لما عايز رقم بنحوّلها: <b style="direction:ltr;display:inline-block">int(input())</b> لرقم صحيح أو <b style="direction:ltr;display:inline-block">float(input())</b> لرقم عشري</div>
+    <div class="demo">
+      <h5>🎮 جرب: الكمبيوتر يسلم عليك</h5>
+      <input type="text" id="nm" placeholder="اكتب اسمك" style="width:160px">
+      <button onclick="greet()">سلّم عليا 👋</button>
+      <div class="out" id="nmOut"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="num">٥</span> العمليات الحسابية ➕➖✖️➗</h2>
+  <div class="card">
+    <table class="ops">
+      <tr><th>الرمز</th><th>المعنى</th><th>مثال</th><th>الناتج</th></tr>
+      <tr><td>+</td><td>جمع</td><td>5 + 3</td><td>8</td></tr>
+      <tr><td>-</td><td>طرح</td><td>5 - 3</td><td>2</td></tr>
+      <tr><td>*</td><td>ضرب</td><td>5 * 3</td><td>15</td></tr>
+      <tr><td>/</td><td>قسمة (الناتج float)</td><td>5 / 2</td><td>2.5</td></tr>
+      <tr><td>//</td><td>قسمة صحيحة (int)</td><td>5 // 2</td><td>2</td></tr>
+      <tr><td>%</td><td>باقي القسمة</td><td>5 % 2</td><td>1</td></tr>
+      <tr><td>**</td><td>أس</td><td>5 ** 2</td><td>25</td></tr>
+    </table>
+    <div class="tip">⭐ الرمزين المهمين في المنهج: <b>%</b> باقي القسمة (هنستخدمه في زوجي/فردي) و <b>==</b> اختبار المساواة (اتنين يساوي مش واحدة!)</div>
+    <div class="demo">
+      <h5>🎮 آلة حاسبة بايثون.. جرب بنفسك:</h5>
+      <input type="number" id="c1" placeholder="رقم ١">
+      <select id="cop">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+        <option value="//">//</option>
+        <option value="%">%</option>
+        <option value="**">**</option>
+      </select>
+      <input type="number" id="c2" placeholder="رقم ٢">
+      <button onclick="calc()">احسب =</button>
+      <div class="out" id="cOut"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="num">٦</span> الفرق بين int و float عملي 🥊</h2>
+  <div class="card">
+    القسمة العادية <b>/</b> بتديك الناتج بالكسر (float)، لكن القسمة الصحيحة <b>//</b> بترمي الكسر وتديك رقم صحيح (int):
+    <pre class="code"><span class="fn">print</span>(<span class="kw">5</span> / <span class="kw">2</span>)   <span class="cm"># 2.5  (float)</span>
+<span class="fn">print</span>(<span class="kw">5</span> // <span class="kw">2</span>)  <span class="cm"># 2    (int)</span></pre>
+    <div class="demo">
+      <h5>🎮 جرب القسمتين:</h5>
+      <input type="number" id="d1" placeholder="رقم ١">
+      <input type="number" id="d2" placeholder="رقم ٢">
+      <button onclick="divCmp()">قارن ▶</button>
+      <div class="out" id="dOut"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="num">٧</span> أول برنامج كامل ليك 🎉</h2>
+  <div class="card">
+    تعالى نجمع كل اللي اتعلمناه في برنامج واحد.. بيسألك عن اسمك وسنك ويقولك سنة الجاية هيبقى عندك كام سنة:
+    <pre class="code">name = <span class="fn">input</span>(<span class="st">"What is your name? "</span>)
+age = <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">"How old are you? "</span>))
+<span class="fn">print</span>(<span class="st">"Hello"</span>, name)
+<span class="fn">print</span>(<span class="st">"Next year you will be"</span>, age + <span class="kw">1</span>)</pre>
+    <div class="demo">
+      <h5>🎮 جرب البرنامج هنا:</h5>
+      <input type="text" id="pn" placeholder="اسمك" style="width:130px">
+      <input type="number" id="pa" placeholder="سنك">
+      <button onclick="prog()">شغّل ▶</button>
+      <div class="out" id="pOut"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="num">٨</span> اختبر نفسك 🎯</h2>
+  <div id="quiz"></div>
+  <button class="btn-main" onclick="showScore()">شوف نتيجتي 🏆</button>
+  <div class="score" id="scoreBox"></div>
+</section>
+
+<footer>الحصة التمهيدية - أساسيات بايثون • قبل منهج الصف الثالث الإعدادي ترم أول 2026/2027</footer>
+</div>
+
+<script>
+function greet(){
+  var n=document.getElementById('nm').value.trim();
+  var o=document.getElementById('nmOut');
+  if(!n){o.textContent='⚠️ اكتب اسمك الأول'; return;}
+  o.innerHTML='👋 Hello <b>'+n+'</b> .. أهلا بيك في عالم بايثون!';
+}
+function calc(){
+  var a=+document.getElementById('c1').value, b=+document.getElementById('c2').value;
+  var op=document.getElementById('cop').value, o=document.getElementById('cOut'), r;
+  if((op==='/'||op==='//'||op==='%')&&b===0){o.textContent='⚠️ مينفعش تقسم على صفر!'; return;}
+  switch(op){case '+':r=a+b;break; case '-':r=a-b;break; case '*':r=a*b;break;
+    case '/':r=a/b;break; case '//':r=Math.trunc(a/b);break; case '%':r=a%b;break; case '**':r=Math.pow(a,b);break;}
+  o.innerHTML='🧮 '+a+' '+op+' '+b+' = <b>'+r+'</b>';
+}
+function divCmp(){
+  var a=+document.getElementById('d1').value, b=+document.getElementById('d2').value, o=document.getElementById('dOut');
+  if(b===0){o.textContent='⚠️ مينفعش تقسم على صفر!'; return;}
+  o.innerHTML='/ → <b>'+(a/b)+'</b> (float) &nbsp;|&nbsp; // → <b>'+Math.trunc(a/b)+'</b> (int)';
+}
+function prog(){
+  var n=document.getElementById('pn').value.trim(), a=+document.getElementById('pa').value, o=document.getElementById('pOut');
+  if(!n||!a){o.textContent='⚠️ اكتب اسمك وسنك الأول'; return;}
+  o.innerHTML='Hello <b>'+n+'</b><br>Next year you will be <b>'+(a+1)+'</b> 🎂';
+}
+var QUIZ=[
+ {q:'المتغير Variable هو:',opts:['رقم ثابت مبيتغيرش','صندوق له اسم بنخزن فيه قيمة','نوع من الكسور','أمر للطباعة'],a:1,why:'المتغير زي صندوق مكتوب عليه اسم وبنحط جواه قيمة.'},
+ {q:'نوع البيانات int بيمثل:',opts:['رقم عشري','نص','رقم صحيح بدون كسور','كلمة مرور'],a:2,why:'int = رقم صحيح زي 14 أو 100.'},
+ {q:'نوع البيانات float بيمثل:',opts:['رقم عشري فيه كسر','نص بين تنصيص','رقم صحيح','اسم متغير'],a:0,why:'float = رقم عشري زي 3.14 أو 85.5.'},
+ {q:'القيمة "123" نوعها إيه؟',opts:['int','float','str','رقم صحيح'],a:2,why:'أي حاجة بين علامتي تنصيص تبقى نص str حتى لو شكلها رقم!'},
+ {q:'أي دالة بتستخدم لعرض النتائج على الشاشة؟',opts:['input()','print()','int()','range()'],a:1,why:'print() بتعرض، input() بتاخد إدخال.'},
+ {q:'أي حاجة بتدخل من input() بتكون نوعها:',opts:['int دايما','float دايما','str دايما','حسب الرقم'],a:2,why:'input() بترجع نص دايما.. عشان كده بنحولها بـ int() أو float().'},
+ {q:'ناتج 7 % 3 يساوي:',opts:['2','1','3','0'],a:1,why:'7 ÷ 3 = 2 والباقي 1.. % بيجيب الباقي.'},
+ {q:'ناتج 7 / 2 في بايثون:',opts:['3','3.5','4','3.0'],a:1,why:'القسمة العادية / بتديك الناتج float بالكسر.'},
+ {q:'ناتج 7 // 2 في بايثون:',opts:['3.5','4','3','2'],a:2,why:'// قسمة صحيحة.. بترمي الكسر.'},
+ {q:'في السطر age = int(input()) ليه استخدمنا int؟',opts:['عشان نطبع الرقم','عشان نحول النص اللي جاي من input لرقم صحيح','عشان نخزن نص','مش ليها لازمة'],a:1,why:'input بترجع نص، وint بتحوله لرقم صحيح نقدر نحسب بيه.'}
+];
+var quizEl=document.getElementById('quiz');
+QUIZ.forEach(function(item,qi){
+  var d=document.createElement('div'); d.className='q';
+  var html='<p>س'+(qi+1)+': '+item.q+'</p><div class="opts">';
+  item.opts.forEach(function(op,oi){
+    html+='<button class="opt" onclick="answer(this,'+qi+','+oi+')">'+op+'</button>';
+  });
+  html+='</div><div class="why">💡 '+item.why+'</div>';
+  d.innerHTML=html; quizEl.appendChild(d);
+});
+var answered={};
+function answer(btn,qi,oi){
+  var qEl=btn.closest('.q');
+  if(qEl.classList.contains('answered')) return;
+  qEl.classList.add('answered');
+  var opts=qEl.querySelectorAll('.opt');
+  opts.forEach(function(o,idx){ if(idx===QUIZ[qi].a) o.classList.add('right'); });
+  if(oi!==QUIZ[qi].a) btn.classList.add('wrong');
+  answered[qi]=(oi===QUIZ[qi].a);
+}
+function showScore(){
+  var right=0, total=QUIZ.length, done=0;
+  for(var k in answered){done++; if(answered[k]) right++;}
+  var box=document.getElementById('scoreBox');
+  box.style.display='block';
+  var msg;
+  if(done<total) msg='جاوبت على '+done+' من '+total+' بس.. كمّل الباقي الأول! 😄';
+  else if(right===total) msg='🏆 مبروووك! '+right+' من '+total+'.. جاهز للحصة الأولى!';
+  else if(right>=7) msg='🌟 '+right+' من '+total+'.. كويس جدا! راجع الغلط وارجع للحصة الأولى';
+  else msg='💪 '+right+' من '+total+'.. راجع الأنواع والعمليات فوق وجرب تاني';
+  box.textContent=msg;
+  box.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
